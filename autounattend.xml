@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Onerb Labs — Autounattend.xml para Windows 11 Pro x64 (25H2 / 24H2)
+  ONERB-WS01 — usuário local "breno"
+
+  O QUE ESTE ARQUIVO FAZ (documentado em docs/RESEARCH.md, referências S5-S16):
+    - Define idioma, teclado (pt-BR / ABNT2) e fuso horário (E. South America Standard Time).
+    - Define o nome do computador (ONERB-WS01) e o proprietário/organização registrados.
+    - Reduz telas promocionais e de conta online do OOBE usando somente elementos
+      oficialmente documentados (HideEULAPage, HideOEMRegistrationScreen,
+      HideOnlineAccountScreens, HideWirelessSetupInOOBE, ProtectYourPC=3).
+    - Cria a conta local "breno" (grupo Administrators) SEM senha gravada no arquivo,
+      e força a definição de senha no primeiro logon via "net user /logonpasswordchg:yes".
+    - Copia o conteúdo da pasta OnerbSetup (scripts/config/docs) da mídia de instalação
+      para C:\OnerbSetup, procurando a letra de unidade automaticamente.
+    - Agenda (via RunOnce) a execução de C:\OnerbSetup\scripts\bootstrap.cmd somente
+      DEPOIS que o usuário completar o OOBE e chegar à área de trabalho — uma falha do
+      pós-instalação NUNCA invalida ou trava a instalação do Windows em si.
+
+  O QUE ESTE ARQUIVO DELIBERADAMENTE NÃO FAZ (ver CLAUDE.md seção 6 e docs/RESEARCH.md):
+    - NÃO contém <DiskConfiguration> nem <ImageInstall>/<InstallTo>: a seleção do disco,
+      a criação/exclusão de partições e a formatação permanecem 100% manuais na tela
+      "Onde você deseja instalar o Windows?".
+    - NÃO contém chave de produto (a pessoa deve escolher "Windows 11 Pro" e
+      "Não tenho uma chave de produto" manualmente).
+    - NÃO desativa TPM, Secure Boot, Defender, Firewall, SmartScreen, UAC ou Windows Update.
+    - NÃO contém senha pessoal, token, cookie ou segredo.
+
+  Consulte docs/SOURCES.md para URLs, datas de consulta e distinção entre suporte
+  oficial e workaround para cada elemento usado abaixo.
+-->
+<unattend xmlns="urn:schemas-microsoft-com:unattend" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+  <!-- ===================== PASS: windowsPE ===================== -->
+  <settings pass="windowsPE">
+    <component name="Microsoft-Windows-International-Core-WinPE" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <SetupUILanguage>
+        <UILanguage>pt-BR</UILanguage>
+      </SetupUILanguage>
+      <InputLocale>0416:00010416</InputLocale>
+      <SystemLocale>pt-BR</SystemLocale>
+      <UILanguage>pt-BR</UILanguage>
+      <UserLocale>pt-BR</UserLocale>
+    </component>
+
+    <component name="Microsoft-Windows-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <UserData>
+        <AcceptEula>true</AcceptEula>
+        <!-- Sem ProductKey: a edição (Windows 11 Pro) e a ativação são escolhidas
+             manualmente durante o Setup, conforme docs/INSTALL.md. -->
+      </UserData>
+      <!-- Propositalmente SEM <DiskConfiguration> e SEM <ImageInstall>/<InstallTo>.
+           A seleção/criação/exclusão de partições continua manual (CLAUDE.md seção 6). -->
+    </component>
+  </settings>
+
+  <!-- ===================== PASS: specialize ===================== -->
+  <settings pass="specialize">
+    <component name="Microsoft-Windows-International-Core" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <InputLocale>0416:00010416</InputLocale>
+      <SystemLocale>pt-BR</SystemLocale>
+      <UILanguage>pt-BR</UILanguage>
+      <UserLocale>pt-BR</UserLocale>
+    </component>
+
+    <component name="Microsoft-Windows-Shell-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <ComputerName>ONERB-WS01</ComputerName>
+      <TimeZone>E. South America Standard Time</TimeZone>
+      <RegisteredOwner>Breno Garcia</RegisteredOwner>
+      <RegisteredOrganization>Onerb Labs</RegisteredOrganization>
+    </component>
+
+    <component name="Microsoft-Windows-Deployment" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <RunSynchronous>
+        <!-- Workaround documentado (docs/RESEARCH.md secao 2.2): a letra de unidade do
+             pendrive de instalacao nao e previsivel, entao procuramos a pasta OnerbSetup
+             em cada letra e copiamos com robocopy. Nao falha o Setup se nao encontrar. -->
+        <RunSynchronousCommand wcm:action="add">
+          <Order>1</Order>
+          <Description>Onerb: criar estrutura base em C:\OnerbSetup</Description>
+          <Path>cmd.exe /c mkdir C:\OnerbSetup\Logs 2&gt;nul &amp; mkdir C:\OnerbSetup\State 2&gt;nul &amp; exit /b 0</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>2</Order>
+          <Description>Onerb: localizar a mídia removível e copiar o kit OnerbSetup para C:\OnerbSetup</Description>
+          <Path>cmd.exe /c for %d in (D E F G H I J K L M N O P Q R S T U V W X Y Z) do if exist %d:\OnerbSetup\scripts\bootstrap.cmd robocopy %d:\OnerbSetup C:\OnerbSetup /E /R:1 /W:1 /NFL /NDL /NJH /NJS &gt;&gt; C:\OnerbSetup\Logs\specialize-copy.log &amp; exit /b 0</Path>
+        </RunSynchronousCommand>
+      </RunSynchronous>
+    </component>
+  </settings>
+
+  <!-- ===================== PASS: oobeSystem ===================== -->
+  <settings pass="oobeSystem">
+    <component name="Microsoft-Windows-International-Core" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <InputLocale>0416:00010416</InputLocale>
+      <SystemLocale>pt-BR</SystemLocale>
+      <UILanguage>pt-BR</UILanguage>
+      <UserLocale>pt-BR</UserLocale>
+    </component>
+
+    <component name="Microsoft-Windows-Shell-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <OOBE>
+        <HideEULAPage>true</HideEULAPage>
+        <HideOEMRegistrationScreen>true</HideOEMRegistrationScreen>
+        <HideOnlineAccountScreens>true</HideOnlineAccountScreens>
+        <HideWirelessSetupInOOBE>true</HideWirelessSetupInOOBE>
+        <ProtectYourPC>3</ProtectYourPC>
+      </OOBE>
+
+      <UserAccounts>
+        <!-- SEM senha pessoal gravada aqui (CLAUDE.md secao 7). O elemento Password
+             fica com Value vazio e a senha real é exigida no primeiro logon pelo
+             comando "net user breno "" /logonpasswordchg:yes" abaixo. -->
+        <LocalAccounts>
+          <LocalAccount wcm:action="add">
+            <Name>breno</Name>
+            <DisplayName>Breno Garcia</DisplayName>
+            <Description>Conta local principal - Onerb Labs</Description>
+            <Group>Administrators</Group>
+            <Password>
+              <Value></Value>
+              <PlainText>true</PlainText>
+            </Password>
+          </LocalAccount>
+        </LocalAccounts>
+      </UserAccounts>
+
+      <FirstLogonCommands>
+        <SynchronousCommand wcm:action="add">
+          <Order>1</Order>
+          <Description>Onerb: exigir definicao de senha da conta breno no primeiro logon (nenhuma senha gravada neste arquivo)</Description>
+          <CommandLine>cmd.exe /c net user breno "" /logonpasswordchg:yes</CommandLine>
+          <RequiresUserInput>false</RequiresUserInput>
+        </SynchronousCommand>
+        <SynchronousCommand wcm:action="add">
+          <Order>2</Order>
+          <Description>Onerb: agendar bootstrap pos-instalacao via RunOnce (roda somente apos o OOBE terminar; falha aqui nao invalida a instalacao do Windows)</Description>
+          <CommandLine>cmd.exe /c if exist "C:\OnerbSetup\scripts\bootstrap.cmd" reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce" /v OnerbBootstrap /t REG_SZ /d "\"C:\OnerbSetup\scripts\bootstrap.cmd\"" /f</CommandLine>
+          <RequiresUserInput>false</RequiresUserInput>
+        </SynchronousCommand>
+      </FirstLogonCommands>
+    </component>
+  </settings>
+
+</unattend>

@@ -1,0 +1,184 @@
+{
+  "_comment": "Ver docs/RESEARCH.md secao 4. 'name' é o Package Identity Name exato (Get-AppxPackage -Name <name>), NAO um curinga. O script sempre resolve o PackageFamilyName real em tempo de execucao e nao remove nada que nao exista. Pacotes com confidence:'medium' exigem confirmacao manual (Get-AppxPackage) antes de serem habilitados em qualquer perfil.",
+  "neverRemove": [
+    "Microsoft.WindowsStore",
+    "Microsoft.DesktopAppInstaller",
+    "Microsoft.WebViewRuntime",
+    "Microsoft.SecHealthUI",
+    "MicrosoftWindows.Client.WebExperience",
+    "Microsoft.XboxGamingOverlay",
+    "Microsoft.GamingApp",
+    "Microsoft.XboxIdentityProvider",
+    "Microsoft.XboxGameCallableUI",
+    "Microsoft.Windows.Photos",
+    "Microsoft.WindowsNotepad",
+    "Microsoft.WindowsCalculator",
+    "Microsoft.ScreenSketch",
+    "Microsoft.WindowsTerminal"
+  ],
+  "packages": {
+    "Clipchamp": {
+      "name": "Clipchamp.Clipchamp",
+      "confidence": "high",
+      "purpose": "Editor de video (ex-Movie Maker), promovido no Start.",
+      "dependencies": "Nenhuma conhecida.",
+      "removalImpact": "Nenhum recurso do sistema depende dele.",
+      "restoreMethod": "Microsoft Store: pesquisar 'Clipchamp' e reinstalar.",
+      "returnsAfterFeatureUpdate": true,
+      "affectsNewUsers": "Somente se removido com -AllUsers/provisionamento."
+    },
+    "News": {
+      "name": "Microsoft.BingNews",
+      "confidence": "high",
+      "purpose": "App de noticias (Widgets/Start).",
+      "dependencies": "Nenhuma conhecida.",
+      "removalImpact": "Nenhum.",
+      "restoreMethod": "Microsoft Store: pesquisar 'Noticias'.",
+      "returnsAfterFeatureUpdate": true,
+      "affectsNewUsers": "Somente se removido com -AllUsers/provisionamento."
+    },
+    "Weather": {
+      "name": "Microsoft.BingWeather",
+      "confidence": "high",
+      "purpose": "App de clima, usado tambem pelo widget de clima na barra de tarefas.",
+      "dependencies": "Widget de clima na barra de tarefas pode deixar de abrir detalhes.",
+      "removalImpact": "Baixo; o widget de clima simplificado da barra de tarefas continua funcionando via servico do sistema.",
+      "restoreMethod": "Microsoft Store: pesquisar 'Clima'.",
+      "returnsAfterFeatureUpdate": true,
+      "affectsNewUsers": "Somente se removido com -AllUsers/provisionamento."
+    },
+    "TipsGetStarted": {
+      "name": "Microsoft.Getstarted",
+      "confidence": "high",
+      "purpose": "App 'Dicas' (Get Started), mostra sugestoes e tutoriais.",
+      "dependencies": "Nenhuma conhecida.",
+      "removalImpact": "Nenhum.",
+      "restoreMethod": "Microsoft Store: pesquisar 'Dicas'.",
+      "returnsAfterFeatureUpdate": true,
+      "affectsNewUsers": "Somente se removido com -AllUsers/provisionamento."
+    },
+    "Solitaire": {
+      "name": "Microsoft.MicrosoftSolitaireCollection",
+      "confidence": "high",
+      "purpose": "Jogo de paciencia com anuncios/IAP.",
+      "dependencies": "Nenhuma conhecida.",
+      "removalImpact": "Nenhum.",
+      "restoreMethod": "Microsoft Store: pesquisar 'Microsoft Solitaire Collection'.",
+      "returnsAfterFeatureUpdate": true,
+      "affectsNewUsers": "Somente se removido com -AllUsers/provisionamento."
+    },
+    "People": {
+      "name": "Microsoft.People",
+      "confidence": "high",
+      "purpose": "App de contatos integrado, pouco usado fora do ecossistema Outlook/Teams.",
+      "dependencies": "Nenhuma conhecida em uso normal de desktop.",
+      "removalImpact": "Nenhum para o publico-alvo (desenvolvimento/gaming).",
+      "restoreMethod": "Microsoft Store: pesquisar 'Pessoas'.",
+      "returnsAfterFeatureUpdate": true,
+      "affectsNewUsers": "Somente se removido com -AllUsers/provisionamento."
+    },
+    "FeedbackHub": {
+      "name": "Microsoft.WindowsFeedbackHub",
+      "confidence": "high",
+      "purpose": "Envio de feedback para a Microsoft.",
+      "dependencies": "Nenhuma conhecida.",
+      "removalImpact": "Perde-se a via oficial de reportar bugs pelo app; ainda e possivel via web.",
+      "restoreMethod": "Microsoft Store: pesquisar 'Feedback Hub'.",
+      "returnsAfterFeatureUpdate": true,
+      "affectsNewUsers": "Somente se removido com -AllUsers/provisionamento."
+    },
+    "MixedReality": {
+      "name": "Microsoft.MixedReality.Portal",
+      "confidence": "high",
+      "purpose": "Portal de Realidade Mista (sem headset conectado no hardware-alvo).",
+      "dependencies": "Nenhuma conhecida sem hardware VR/MR.",
+      "removalImpact": "Nenhum no hardware-alvo (sem headset).",
+      "restoreMethod": "Microsoft Store: pesquisar 'Mixed Reality Portal'.",
+      "returnsAfterFeatureUpdate": true,
+      "affectsNewUsers": "Somente se removido com -AllUsers/provisionamento."
+    },
+    "OfficeHub": {
+      "name": "Microsoft.MicrosoftOfficeHub",
+      "confidence": "high",
+      "purpose": "Atalho promocional para instalar/assinar Microsoft 365, nao e o Office em si.",
+      "dependencies": "Nenhuma conhecida.",
+      "removalImpact": "Nenhum; Office completo (se instalado depois) e um produto separado.",
+      "restoreMethod": "Microsoft Store: pesquisar 'Aplicativos do Office' / 'Get Office'.",
+      "returnsAfterFeatureUpdate": true,
+      "affectsNewUsers": "Somente se removido com -AllUsers/provisionamento."
+    },
+    "NovoOutlook": {
+      "name": "Microsoft.OutlookForWindows",
+      "confidence": "high",
+      "purpose": "Novo cliente Outlook (preview), diferente do Outlook classico do Office.",
+      "dependencies": "Nenhuma para quem nao usa e-mail integrado do Windows.",
+      "removalImpact": "Nenhum; nao afeta Outlook classico do Office (produto separado, nao instalado por padrao).",
+      "restoreMethod": "Microsoft Store: pesquisar 'Outlook for Windows'.",
+      "returnsAfterFeatureUpdate": true,
+      "affectsNewUsers": "Somente se removido com -AllUsers/provisionamento."
+    },
+    "TeamsPessoal": {
+      "name": "MicrosoftTeams",
+      "confidence": "high",
+      "purpose": "Cliente Teams pessoal/consumidor integrado ao Chat da barra de tarefas.",
+      "dependencies": "Icone de Chat na barra de tarefas.",
+      "removalImpact": "O icone de Chat deixa de abrir o Teams pessoal; Teams corporativo (instalado separadamente via winget/MSI) nao e afetado.",
+      "restoreMethod": "Microsoft Store: pesquisar 'Chat'/'Microsoft Teams'.",
+      "returnsAfterFeatureUpdate": true,
+      "affectsNewUsers": "Somente se removido com -AllUsers/provisionamento."
+    },
+    "CopilotApp": {
+      "name": "Microsoft.Copilot",
+      "confidence": "high",
+      "purpose": "App do Copilot integrado ao Windows.",
+      "dependencies": "Botao Copilot na barra de tarefas.",
+      "removalImpact": "Botao Copilot deixa de abrir o app dedicado.",
+      "restoreMethod": "Microsoft Store: pesquisar 'Copilot'.",
+      "returnsAfterFeatureUpdate": true,
+      "affectsNewUsers": "Somente se removido com -AllUsers/provisionamento."
+    },
+    "FamilySafety": {
+      "name": "MicrosoftCorporationII.MicrosoftFamily",
+      "confidence": "medium",
+      "purpose": "App de Seguranca da Familia / controle parental.",
+      "dependencies": "Desconhecidas com certeza; nome de pacote nao confirmado em fonte primaria nesta pesquisa (docs/RESEARCH.md secao 4).",
+      "removalImpact": "Requer confirmacao manual com 'Get-AppxPackage *Family*' no hardware-alvo antes de habilitar em qualquer perfil.",
+      "restoreMethod": "Microsoft Store: pesquisar 'Seguranca da familia'.",
+      "returnsAfterFeatureUpdate": true,
+      "affectsNewUsers": "Somente se removido com -AllUsers/provisionamento."
+    }
+  },
+  "win32Uninstalls": {
+    "OneDrive": {
+      "type": "Win32",
+      "detect": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\OneDriveSetup.exe ou %SystemRoot%\\SysWOW64\\OneDriveSetup.exe / %SystemRoot%\\System32\\OneDriveSetup.exe",
+      "uninstallCommand": "OneDriveSetup.exe /uninstall",
+      "purpose": "Sincronizacao de arquivos com OneDrive/Microsoft 365.",
+      "removalImpact": "Perde-se sincronizacao automatica de Documentos/Desktop se configurada; nao afeta OneDrive para Empresas instalado separadamente.",
+      "restoreMethod": "Baixar novamente em https://www.microsoft.com/microsoft-365/onedrive/download ou winget install Microsoft.OneDrive.",
+      "requiresConfirmation": true
+    }
+  },
+  "profiles": {
+    "safe": {
+      "appx": ["Clipchamp", "News", "Weather", "TipsGetStarted", "Solitaire", "People", "FeedbackHub", "MixedReality", "OfficeHub", "NovoOutlook", "TeamsPessoal"],
+      "win32": [],
+      "notes": "Perfil padrao recomendado. Nao remove OneDrive, Copilot, Family nem Widgets."
+    },
+    "minimal": {
+      "appx": ["Clipchamp", "News", "Weather", "TipsGetStarted", "Solitaire", "People", "FeedbackHub", "MixedReality", "OfficeHub", "NovoOutlook", "TeamsPessoal", "CopilotApp"],
+      "win32": ["OneDrive"],
+      "notes": "Mais agressivo. Remove OneDrive (com confirmacao) e o app Copilot. Nao inclui FamilySafety (confidence medium) ate confirmacao manual. Widgets sao desativados via privacy.json/politica, nao via remocao de Appx."
+    },
+    "developer": {
+      "appx": ["Clipchamp", "News", "Weather", "TipsGetStarted", "Solitaire", "People", "FeedbackHub", "MixedReality", "OfficeHub", "NovoOutlook", "TeamsPessoal"],
+      "win32": [],
+      "notes": "Baseado em safe (CLAUDE.md secao 10)."
+    },
+    "gaming": {
+      "appx": ["Clipchamp", "News", "Weather", "TipsGetStarted", "Solitaire", "People", "FeedbackHub", "MixedReality", "OfficeHub", "NovoOutlook", "TeamsPessoal"],
+      "win32": [],
+      "notes": "Baseado em safe. Xbox/Gaming Services e Xbox Identity Provider permanecem intocados (ver neverRemove)."
+    }
+  }
+}

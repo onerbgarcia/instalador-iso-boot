@@ -1,0 +1,52 @@
+{
+  "$schema": "./apps.schema.md",
+  "_comment": "IDs winget verificados em docs/SOURCES.md (S25-S30) em 2026-08-01. Ver docs/RESEARCH.md secao 5 para a divergencia do ID de Python.",
+  "groups": {
+    "base": {
+      "description": "Ferramentas essenciais recomendadas para qualquer perfil.",
+      "apps": [
+        { "id": "Microsoft.PowerToys", "name": "PowerToys", "publisher": "Microsoft Corporation", "notes": "Substituto parcial do Spotlight/utilitarios macOS (ver docs/INSTALL.md secao Interface)." },
+        { "id": "7zip.7zip", "name": "7-Zip", "publisher": "Igor Pavlov" },
+        { "id": "VideoLAN.VLC", "name": "VLC media player", "publisher": "VideoLAN" },
+        { "id": "Microsoft.WindowsTerminal", "name": "Windows Terminal", "publisher": "Microsoft Corporation", "notes": "Ja vem pre-instalado no 24H2/25H2; instalacao e no-op idempotente." },
+        { "id": "LocalSend.LocalSend", "name": "LocalSend", "publisher": "LocalSend", "notes": "Alternativa ao AirDrop, rede local apenas." },
+        { "id": "Mozilla.Firefox", "name": "Mozilla Firefox", "publisher": "Mozilla" },
+        { "id": "Google.Chrome", "name": "Google Chrome", "publisher": "Google LLC" },
+        { "id": "Obsidian.Obsidian", "name": "Obsidian", "publisher": "Dynalist Inc." }
+      ]
+    },
+    "dev": {
+      "description": "Ferramentas de desenvolvimento (perfil developer ou instalacao manual do grupo).",
+      "apps": [
+        { "id": "Git.Git", "name": "Git", "publisher": "The Git Development Community" },
+        { "id": "Microsoft.VisualStudioCode", "name": "Visual Studio Code", "publisher": "Microsoft Corporation" },
+        { "id": "Python.Python.3.13", "name": "Python 3.13", "publisher": "Python Software Foundation", "notes": "Nao existe ID generico Python.Python.3 no winget-pkgs; ver docs/RESEARCH.md secao 5." },
+        { "id": "OpenJS.NodeJS.LTS", "name": "Node.js LTS", "publisher": "OpenJS Foundation" },
+        { "id": "GitHub.cli", "name": "GitHub CLI", "publisher": "GitHub Inc." },
+        {
+          "id": "Docker.DockerDesktop",
+          "name": "Docker Desktop",
+          "publisher": "Docker Inc.",
+          "enabled": false,
+          "notes": "Desabilitado por padrao conforme CLAUDE.md secao 11. Defina \"enabled\": true explicitamente para instalar."
+        }
+      ]
+    },
+    "security": {
+      "description": "Ferramentas de seguranca ofensiva autorizada e pesquisa defensiva.",
+      "apps": [
+        { "id": "Microsoft.Sysinternals", "name": "Sysinternals Suite", "publisher": "Microsoft Corporation" },
+        { "id": "WiresharkFoundation.Wireshark", "name": "Wireshark", "publisher": "The Wireshark developer community" }
+      ]
+    },
+    "optional": {
+      "description": "Instalacao manual, nunca automatica (CLAUDE.md secao 11: nao instalar temas/Windhawk/MyDockFinder automaticamente).",
+      "apps": []
+    }
+  },
+  "neverInstallAutomatically": [
+    "Windhawk",
+    "MyDockFinder",
+    "temas de terceiros / transformation packs"
+  ]
+}
